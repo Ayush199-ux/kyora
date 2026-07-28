@@ -13,6 +13,12 @@ class GroqClient:
     """
 
     def __init__(self) -> None:
+
+        if not GroqConfig.API_KEY:
+            raise RuntimeError(
+                "GROQ_API_KEY is not set."
+            )
+
         self.client = AsyncGroq(
             api_key=GroqConfig.API_KEY
         )

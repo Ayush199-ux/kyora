@@ -15,7 +15,7 @@ class GroqProvider(BaseProvider):
 
     @property
     def name(self) -> str:
-        return "Groq"
+        return "groq"
 
     @property
     def supported_models(self) -> list[str]:

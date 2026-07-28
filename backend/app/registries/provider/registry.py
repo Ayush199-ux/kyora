@@ -3,7 +3,7 @@ from app.interfaces.base_provider import BaseProvider
 
 class ProviderRegistry:
     """
-    Stores and manages all available AI providers.
+    Registry responsible for storing and retrieving AI providers.
     """
 
     def __init__(self) -> None:
@@ -15,17 +15,21 @@ class ProviderRegistry:
         """
         self._providers[provider.name] = provider
 
+
     def get_provider(self, name: str) -> BaseProvider:
         """
-        Return a provider by name.
+        Retrieve a provider by name.
         """
         if name not in self._providers:
-            raise ValueError(f"Provider '{name}' is not registered.")
+            raise ValueError(
+                f"Provider '{name}' is not registered."
+            )
 
         return self._providers[name]
 
+
     def list_providers(self) -> list[str]:
         """
-        Return all registered provider names.
+        Return the names of all registered providers.
         """
         return list(self._providers.keys())
