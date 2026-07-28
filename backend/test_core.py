@@ -1,14 +1,13 @@
-import asyncio
+from pathlib import Path
+from dotenv import load_dotenv
+import os
 
-from app.core.kyora_core import KyoraCore
+dotenv_path = Path(__file__).parent / ".env"
 
+print("Path:", dotenv_path)
+print("Exists:", dotenv_path.exists())
 
-async def main():
-    core = KyoraCore()
+loaded = load_dotenv(dotenv_path)
 
-    result = await core.process("Hello Kyora")
-
-    print(result)
-
-
-asyncio.run(main())
+print("Loaded:", loaded)
+print("API Key:", repr(os.getenv("GROQ_API_KEY")))

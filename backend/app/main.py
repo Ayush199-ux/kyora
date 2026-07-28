@@ -1,3 +1,5 @@
+import app.config.environment
+
 from fastapi import FastAPI
 
 from app.routes.chat import router as chat_router
