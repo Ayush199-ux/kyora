@@ -1,19 +1,18 @@
-from pathlib import Path
-from dotenv import load_dotenv
-import asyncio
+from sqlalchemy import text
 
-load_dotenv(Path(__file__).parent / ".env")
+from app.database.session import SessionLocal
 
-from app.core.kyora_core import KyoraCore
+session = SessionLocal()
 
+try:
+    result = session.execute(text("SELECT version();"))
 
-async def main():
+    print("\n✅ Connected Successfully!\n")
+    print(result.scalar())
 
-    core = KyoraCore()
+except Exception as e:
+    print("\n❌ Connection Failed!\n")
+    print(e)
 
-    result = await core.process("Hello Kyora")
-
-    print(result)
-
-
-asyncio.run(main())
+finally:
+    session.close()
