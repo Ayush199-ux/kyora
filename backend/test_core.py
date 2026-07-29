@@ -4,20 +4,16 @@ import asyncio
 
 load_dotenv(Path(__file__).parent / ".env")
 
-from app.managers.ai.manager import AIManager
+from app.core.kyora_core import KyoraCore
 
 
 async def main():
 
-    manager = AIManager()
+    core = KyoraCore()
 
-    print(manager.available_providers())
+    result = await core.process("Hello Kyora")
 
-    response = await manager.generate(
-        "Say hello in one sentence."
-    )
-
-    print(response)
+    print(result)
 
 
 asyncio.run(main())

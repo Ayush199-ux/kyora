@@ -1,17 +1,20 @@
 from dataclasses import dataclass, field
+from typing import Any
 
 
 @dataclass(slots=True)
 class ExecutionTask:
     """
-    A single executable task.
+    A single executable task produced by the Planning Engine.
     """
 
     id: str
 
+    type: str
+
     name: str
 
-    description: str = ""
+    payload: dict[str, Any]
 
     status: str = "pending"
 

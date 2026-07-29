@@ -14,10 +14,13 @@ class PlanningEngine:
     ) -> ExecutionPlan:
 
         task = ExecutionTask(
-            id="task_1",
-            name="Respond",
-            description="Generate a response.",
-        )
+        id="task_1",
+        type="ai",
+        name="Generate Response",
+        payload={
+            "prompt": request.user_input,
+        }
+    )
 
         return ExecutionPlan(
             request_id=request.request_id,
