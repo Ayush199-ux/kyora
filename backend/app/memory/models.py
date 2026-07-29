@@ -18,7 +18,7 @@ class Memory:
 
     category: str = "conversation"
 
-    metadata: dict[str, Any] = field(default_factory=dict)
+    memory_metadata: dict[str, Any] = field(default_factory=dict)
 
     created_at: datetime = field(default_factory=datetime.utcnow)
 

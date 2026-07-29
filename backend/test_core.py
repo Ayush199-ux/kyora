@@ -1,18 +1,9 @@
-from sqlalchemy import text
+from app.database.base import Base
+from app.database.models import MemoryModel
+from app.database.session import engine
 
-from app.database.session import SessionLocal
+print("Creating tables...")
 
-session = SessionLocal()
+Base.metadata.create_all(bind=engine)
 
-try:
-    result = session.execute(text("SELECT version();"))
-
-    print("\n✅ Connected Successfully!\n")
-    print(result.scalar())
-
-except Exception as e:
-    print("\n❌ Connection Failed!\n")
-    print(e)
-
-finally:
-    session.close()
+print("Done!")
