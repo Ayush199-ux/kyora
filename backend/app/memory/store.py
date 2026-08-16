@@ -13,6 +13,10 @@ class BaseMemoryStore(ABC):
         pass
 
     @abstractmethod
+    def update(self,memory: Memory,) -> None:
+        pass
+    
+    @abstractmethod
     def get(self, memory_id: str) -> Memory | None:
         pass
 

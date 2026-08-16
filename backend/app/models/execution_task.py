@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Any
-
+from app.models.execution_task_types import ExecutionTaskType
 
 @dataclass(slots=True)
 class ExecutionTask:
@@ -10,7 +10,7 @@ class ExecutionTask:
 
     id: str
 
-    type: str
+    type: ExecutionTaskType
 
     name: str
 

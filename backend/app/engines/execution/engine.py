@@ -1,6 +1,12 @@
+from app.models.execution_context import ExecutionContext
+from app.models.execution_task import ExecutionTask
 from app.managers.ai.manager import AIManager
+from app.prompt.builder import PromptBuilder
 from app.models.execution_plan import ExecutionPlan
 from app.models.execution_result import ExecutionResult
+from app.models.execution_task_types import ExecutionTaskType
+from app.memory.manager import MemoryManager
+
 
 
 class ExecutionEngine:
@@ -8,34 +14,173 @@ class ExecutionEngine:
     Executes an execution plan.
     """
     def __init__(self) -> None:
-        self._ai_manager = AIManager()
+        self.ai_manager = AIManager()
+        self.prompt_builder = PromptBuilder()
+        self.memory_manager = MemoryManager()
 
     async def process(
         self,
-        plan: ExecutionPlan,
+        context: ExecutionContext,
     ) -> ExecutionResult:
 
         output = ""
 
-        for task in plan.tasks:
+        for task in context.execution_plan.tasks:
 
-            if task.type == "ai":
+           match task.type:
 
-                output = await self._ai_manager.generate(
-                    prompt=task.payload["prompt"]
-                )
+            case ExecutionTaskType.AI_GENERATION:
+                await self._handle_ai_generation(task, context)
 
-                task.status = "completed"
+            case ExecutionTaskType.MEMORY_SEARCH:
+                await self._handle_memory_search(task, context)
 
-            else:
+            case ExecutionTaskType.GRAPH_LOOKUP:
+                await self._handle_graph_lookup(task, context)
 
+            case ExecutionTaskType.SUMMARY_LOOKUP:
+                await self._handle_summary_lookup(task, context)
+
+            case ExecutionTaskType.WEB_SEARCH:
+                await self._handle_web_search(task, context)
+
+            case ExecutionTaskType.TOOL_CALL:
+                await self._handle_tool_call(task, context)
+
+            case ExecutionTaskType.MEMORY_STORE:
+                await self._handle_memory_store(task, context)
+
+            case ExecutionTaskType.REFLECTION:
+                await self._handle_reflection(task, context)
+
+            case _:
                 raise ValueError(
                     f"Unsupported task type: {task.type}"
                 )
 
-        return ExecutionResult(
-            success=True,
-            message="Execution completed successfully.",
-            output=output,
+        context.execution_result.success = True
+        context.execution_result.message = "Execution completed successfully."
+
+        return context.execution_result
+
+
+    async def _handle_ai_generation(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        prompt = self.prompt_builder.build(
+            context.structured_request,
+            memories=context.memory_results,
         )
 
+        print("\n========== GENERATED PROMPT ==========\n")
+        print(prompt)
+        print("\n======================================\n")
+
+        output = await self.ai_manager.generate(
+            prompt=prompt,
+        )
+
+        context.execution_result.output = output
+
+        task.status = "completed"
+
+    async def _handle_memory_search(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        print("Executing Memory Search...")
+
+        query = task.payload["query"]
+
+        print("Memory query:", query)
+
+        memories = await self.memory_manager.search(query)
+
+        print("Retrieved memories:", memories)
+
+        context.memory_results = memories
+
+        task.status = "completed"
+
+    async def _handle_summary_lookup(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        print("Executing Memory Search...")
+
+        # TODO:
+        # memories = await self.memory_manager.search(...)
+
+        task.status = "completed"
+
+    async def _handle_graph_lookup(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        print("Executing Graph Lookup...")
+
+        # TODO:
+        # graph = await self.graph.search(...)
+
+        task.status = "completed"
+
+    async def _handle_web_search(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        print("Executing Web Search...")
+
+        # TODO:
+        # web_results = ...
+
+        task.status = "completed"
+
+    async def _handle_tool_call(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        print("Executing Tool Call...")
+
+        # TODO:
+        # tool_manager.execute(...)
+
+        task.status = "completed"
+
+    async def _handle_memory_store(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        print("Executing Memory Store...")
+
+        # TODO:
+        # await self.memory_manager.store(...)
+
+        task.status = "completed"
+
+    async def _handle_reflection(
+        self,
+        task: ExecutionTask,
+        context: ExecutionContext,
+    ) -> None:
+
+        print("Executing Tool Call...")
+
+        # TODO:
+        # tool_manager.execute(...)
+
+        task.status = "completed"

@@ -14,11 +14,22 @@ class Memory:
 
     user_id: str = "default"
 
+    entity: str = "user"
+    attribute: str = ""
+    value: str = ""
+
+
     content: str = ""
 
     category: str = "conversation"
 
     memory_metadata: dict[str, Any] = field(default_factory=dict)
+
+    importance: float = 0.5
+
+    access_count: int = 0
+
+    last_accessed: datetime | None = None
 
     created_at: datetime = field(default_factory=datetime.utcnow)
 

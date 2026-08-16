@@ -1,7 +1,9 @@
 from datetime import datetime
 
 from sqlalchemy import DateTime, JSON, String
+from sqlalchemy import DateTime, Float, Integer, JSON, String
 from sqlalchemy.orm import Mapped, mapped_column
+
 
 from app.database.base import Base
 
@@ -23,6 +25,24 @@ class MemoryModel(Base):
         nullable=False,
     )
 
+    entity: Mapped[str] = mapped_column(
+    String,
+    nullable=False,
+    default="user",
+    )
+    
+    attribute: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+        default="",
+    )
+    
+    value: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+        default="",
+    )
+
     content: Mapped[str] = mapped_column(
         String,
         nullable=False,
@@ -31,6 +51,24 @@ class MemoryModel(Base):
     category: Mapped[str] = mapped_column(
         String,
         nullable=False,
+
+    )
+
+    importance: Mapped[float] = mapped_column(
+        Float,
+        nullable=False,
+        default=0.5,
+    )
+
+    access_count: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0,
+    )
+
+    last_accessed: Mapped[datetime | None] = mapped_column(
+        DateTime,
+        nullable=True,
     )
 
     memory_metadata: Mapped[dict] = mapped_column(

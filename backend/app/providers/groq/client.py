@@ -29,11 +29,15 @@ class GroqClient:
     ) -> GroqChatResponse:
 
         response = await self.client.chat.completions.create(
-            model=GroqConfig.DEFAULT_MODEL,
+            model = request.model,
             messages=[
+                 {
+                    "role": "system",
+                    "content": request.system_prompt,
+                },
                 {
                     "role": "user",
-                    "content": request.prompt,
+                    "content": request.user_prompt,
                 }
             ],
             temperature=GroqConfig.TEMPERATURE,

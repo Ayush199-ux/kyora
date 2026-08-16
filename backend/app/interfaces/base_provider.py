@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Any
-
+from app.models.chat_prompt import ChatPrompt
 
 class BaseProvider(ABC):
     """
@@ -22,7 +22,7 @@ class BaseProvider(ABC):
     @abstractmethod
     async def generate(
         self,
-        prompt: str,
+        prompt: ChatPrompt,
         **kwargs: Any,
     ) -> str:
         """

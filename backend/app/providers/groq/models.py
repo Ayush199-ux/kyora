@@ -3,7 +3,9 @@ from dataclasses import dataclass
 
 @dataclass(slots=True)
 class GroqChatRequest:
-    prompt: str
+    model: str
+    system_prompt: str
+    user_prompt: str
 
 
 @dataclass(slots=True)
