@@ -9,11 +9,11 @@ class GroqConfig:
     API_KEY = os.getenv("GROQ_API_KEY")
 
     GROQ_MODELS = {
-    "chat": "llama-3.3-70b-versatile",
-    "memory": "llama-3.1-8b-instant",
-    "resolver": "llama-3.1-8b-instant",
-    "summary": "llama-3.1-8b-instant",
-    "planner": "llama-3.1-8b-instant",
+    "chat": "openai/gpt-oss-120b",
+    "planner": "openai/gpt-oss-120b",
+    "memory": "openai/gpt-oss-20b",
+    "summary": "openai/gpt-oss-20b",
+    "resolver": "openai/gpt-oss-20b",
     }
 
     TEMPERATURE = 0.7

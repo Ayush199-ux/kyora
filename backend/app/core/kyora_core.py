@@ -80,6 +80,14 @@ class KyoraCore:
             )
         )
 
+        print("\n========== EXECUTION PLAN ==========")
+
+        for task in context.request.execution_plan.tasks:
+            print("Type:", task.type)
+            print("Payload:", task.payload)
+
+        print("====================================\n")
+
         # -----------------------------
         # Execution
         # -----------------------------
@@ -88,6 +96,7 @@ class KyoraCore:
         execution_context = ExecutionContext(
         structured_request=context.request.structured_request,
         execution_plan=context.request.execution_plan,
+        session=context.session,
         )
 
         context.request.execution_result = (

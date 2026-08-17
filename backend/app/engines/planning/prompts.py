@@ -16,6 +16,35 @@ Available actions:
 - memory_store
 - reflection
 
+Task selection rules:
+
+- Use memory_search when the user asks for personal facts,
+  preferences, experiences, projects, identity, or other
+  long-term information stored as memories.
+
+- Use summary_lookup when the user asks about previous conversation,
+  what was discussed earlier, previous topics, or a recap of the
+  conversation.
+
+- Use web_search when current or external information is required.
+
+- Use graph_lookup when information about relationships between
+  entities or connected knowledge is required.
+
+- Use tool_call when an external tool or system action is required.
+
+- Use memory_store when new information should be stored as memory.
+
+- Use reflection when an existing result needs to be evaluated
+  or reconsidered.
+
+- Use ai_generation when the request can be answered directly
+  or when retrieved information needs to be turned into a final response.
+
+- Do NOT use memory_search for conversation history.
+
+- Do NOT use summary_lookup for long-term personal memories.
+
 Return ONLY valid JSON.
 
 Every task MUST contain:
@@ -46,6 +75,28 @@ Response:
             "action": "ai_generation",
             "payload": {},
             "reason": "Generate the final answer using the retrieved memory."
+        }
+    ]
+}
+
+User:
+What were we talking about earlier?
+
+Response:
+
+{
+    "tasks": [
+        {
+            "action": "summary_lookup",
+            "payload": {
+                "query": "conversation history"
+            },
+            "reason": "The user is asking about previous conversation."
+        },
+        {
+            "action": "ai_generation",
+            "payload": {},
+            "reason": "Generate the final answer using the conversation summary."
         }
     ]
 }

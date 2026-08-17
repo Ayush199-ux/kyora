@@ -6,6 +6,7 @@ from app.models.execution_plan import ExecutionPlan
 from app.models.execution_result import ExecutionResult
 from app.models.execution_task_types import ExecutionTaskType
 from app.memory.manager import MemoryManager
+from app.conversation.summarizer import ConversationSummarizer
 
 
 
@@ -17,6 +18,7 @@ class ExecutionEngine:
         self.ai_manager = AIManager()
         self.prompt_builder = PromptBuilder()
         self.memory_manager = MemoryManager()
+        self.conversation_summarizer = ConversationSummarizer()
 
     async def process(
         self,
@@ -68,11 +70,13 @@ class ExecutionEngine:
         self,
         task: ExecutionTask,
         context: ExecutionContext,
+        
     ) -> None:
 
         prompt = self.prompt_builder.build(
             context.structured_request,
             memories=context.memory_results,
+            summary=context.summary,
         )
 
         print("\n========== GENERATED PROMPT ==========\n")
@@ -108,15 +112,31 @@ class ExecutionEngine:
         task.status = "completed"
 
     async def _handle_summary_lookup(
-        self,
+    self,
         task: ExecutionTask,
         context: ExecutionContext,
     ) -> None:
 
-        print("Executing Memory Search...")
+        print("Executing Summary Lookup...")
 
-        # TODO:
-        # memories = await self.memory_manager.search(...)
+        summary = context.session.conversation_summary
+
+        # No existing summary → generate one now
+        if not summary:
+
+            print("No existing summary. Generating summary...")
+
+            summary = await self.conversation_summarizer.summarize(
+                current_summary="",
+                conversation=context.session.conversation,
+            )
+
+            print("Generated summary:", summary)
+
+        else:
+            print("Retrieved existing summary:", summary)
+
+        context.summary = summary
 
         task.status = "completed"
 

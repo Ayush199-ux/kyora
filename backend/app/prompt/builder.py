@@ -12,6 +12,7 @@ class PromptBuilder:
         self,
         request: StructuredRequest,
         memories=None,
+        summary=None,
     ) -> ChatPrompt:
 
         system_prompt = []
@@ -20,8 +21,11 @@ class PromptBuilder:
 
         if memories is None:
             memories = resolved.memories
+
+        if summary is None:
+            summary = resolved.conversation_summary
+
         conversation = resolved.conversation
-        conversation_summary = resolved.conversation_summary
 
         # --------------------------------------------------
         # System Instructions
@@ -81,14 +85,14 @@ Maintain a friendly, confident, and natural tone.
         # Conversation Summary
         # --------------------------------------------------
 
-        if conversation_summary:
+        if summary:
 
             system_prompt.append(
                 "\n===== CURRENT CONVERSATION SUMMARY ====="
             )
 
             system_prompt.append(
-                conversation_summary
+                summary
             )
 
             system_prompt.append(
