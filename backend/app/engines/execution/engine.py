@@ -7,6 +7,8 @@ from app.models.execution_result import ExecutionResult
 from app.models.execution_task_types import ExecutionTaskType
 from app.memory.manager import MemoryManager
 from app.conversation.summarizer import ConversationSummarizer
+from app.graph.manager import GraphManager
+from app.graph.models import GraphNode, GraphEdge
 
 
 
@@ -19,6 +21,29 @@ class ExecutionEngine:
         self.prompt_builder = PromptBuilder()
         self.memory_manager = MemoryManager()
         self.conversation_summarizer = ConversationSummarizer()
+        self.graph_manager = GraphManager()
+
+        self.graph_manager.add_node(
+            GraphNode(
+                id="ayush",
+                label="Ayush",
+            )
+        )
+
+        self.graph_manager.add_node(
+            GraphNode(
+                id="lpu",
+                label="Lovely Professional University",
+            )
+        )
+
+        self.graph_manager.add_edge(
+            GraphEdge(
+                source="Ayush",
+                relation="studies_at",
+                target="Lovely Professional University",
+            )
+        )
 
     async def process(
         self,
@@ -77,6 +102,7 @@ class ExecutionEngine:
             context.structured_request,
             memories=context.memory_results,
             summary=context.summary,
+            graph_results=context.graph_results,
         )
 
         print("\n========== GENERATED PROMPT ==========\n")
@@ -148,8 +174,13 @@ class ExecutionEngine:
 
         print("Executing Graph Lookup...")
 
-        # TODO:
-        # graph = await self.graph.search(...)
+        query = task.payload["query"]
+
+        print(f"Graph query: {query}")
+
+        results = await self.graph_manager.search(query)
+
+        context.graph_results = results
 
         task.status = "completed"
 

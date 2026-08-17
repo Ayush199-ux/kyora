@@ -13,6 +13,7 @@ class PromptBuilder:
         request: StructuredRequest,
         memories=None,
         summary=None,
+        graph_results=None,
     ) -> ChatPrompt:
 
         system_prompt = []
@@ -117,6 +118,26 @@ Maintain a friendly, confident, and natural tone.
 
             system_prompt.append(
                 "======================================"
+            )
+
+        # -----------------------------------------------
+        # Knowledge Graph
+        # -----------------------------------------------
+
+        if graph_results:
+
+            system_prompt.append(
+                "\n===== VERIFIED KNOWLEDGE GRAPH ====="
+            )
+
+            for edge in graph_results:
+
+                system_prompt.append(
+                    f"• {edge.source} --{edge.relation}--> {edge.target}"
+                )
+
+            system_prompt.append(
+                "===================================="
             )
 
         # --------------------------------------------------

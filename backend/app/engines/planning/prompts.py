@@ -124,6 +124,28 @@ Response:
 }
 
 User:
+What university do I study at?
+
+Response:
+
+{
+    "tasks": [
+        {
+            "action": "graph_lookup",
+            "payload": {
+                "query": "Ayush"
+            },
+            "reason": "The user is asking for an educational relationship involving the user."
+        },
+        {
+            "action": "ai_generation",
+            "payload": {},
+            "reason": "Generate the final answer using the graph result."
+        }
+    ]
+}
+
+User:
 Hello
 
 Response:
