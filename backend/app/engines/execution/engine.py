@@ -19,30 +19,10 @@ class ExecutionEngine:
     def __init__(self) -> None:
         self.ai_manager = AIManager()
         self.prompt_builder = PromptBuilder()
-        self.memory_manager = MemoryManager()
+        self.memory_manager = MemoryManager(self.ai_manager)
         self.conversation_summarizer = ConversationSummarizer()
-        self.graph_manager = GraphManager()
-
-        self.graph_manager.add_node(
-            GraphNode(
-                id="ayush",
-                label="Ayush",
-            )
-        )
-
-        self.graph_manager.add_node(
-            GraphNode(
-                id="lpu",
-                label="Lovely Professional University",
-            )
-        )
-
-        self.graph_manager.add_edge(
-            GraphEdge(
-                source="Ayush",
-                relation="studies_at",
-                target="Lovely Professional University",
-            )
+        self.graph_manager = GraphManager(
+            self.ai_manager
         )
 
     async def process(
@@ -178,7 +158,10 @@ class ExecutionEngine:
 
         print(f"Graph query: {query}")
 
-        results = await self.graph_manager.search(query)
+        results = await self.graph_manager.search(
+            query=query,
+            user_id="default",
+        )
 
         context.graph_results = results
 

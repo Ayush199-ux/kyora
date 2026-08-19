@@ -14,6 +14,7 @@ class GroqConfig:
     "memory": "openai/gpt-oss-20b",
     "summary": "openai/gpt-oss-20b",
     "resolver": "openai/gpt-oss-20b",
+    "graph": "openai/gpt-oss-20b",
     }
 
     TEMPERATURE = 0.7

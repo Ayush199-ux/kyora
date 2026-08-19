@@ -13,6 +13,7 @@ from app.core.request_context import RequestContext
 from app.conversation.summarizer import ConversationSummarizer
 from app.config.conversation import ConversationConfig
 from app.context.resolver import ContextResolver
+from app.managers.ai.manager import AIManager
 
 
 class KyoraCore:
@@ -24,7 +25,10 @@ class KyoraCore:
         self.understanding_engine = UnderstandingEngine()
         self.planning_engine = PlanningEngine()
         self.execution_engine = ExecutionEngine()
-        self.memory_manager = MemoryManager()
+        self.ai_manager = AIManager()
+        self.memory_manager = MemoryManager(
+            self.ai_manager
+        )
         self.memory_decision_engine = MemoryDecisionEngine()
         self._conversation_manager = ConversationManager()
         self.conversation_summarizer = ConversationSummarizer()

@@ -12,10 +12,13 @@ from datetime import datetime
 from app.memory.llm_importance import LLMImportanceEvaluator
 from app.memory.updater import MemoryUpdater
 
+from app.graph.extractor import GraphExtractor
+from app.graph.store import GraphStore
+
 
 class MemoryManager:
 
-    def __init__(self):
+    def __init__(self, ai_manager):
 
         self._store = SupabaseMemoryStore()
         self._search = MemorySearch(self._store)
@@ -32,6 +35,11 @@ class MemoryManager:
 
         self._importance = LLMImportanceEvaluator()
         self._updater = MemoryUpdater()
+
+        self._graph_store = GraphStore()
+        self._graph_extractor = GraphExtractor(
+            ai_manager
+        )
 
     async def store(self, memory: Memory) -> None:
         """
@@ -101,6 +109,30 @@ class MemoryManager:
         )
 
         print("✅ Stored in Qdrant:", memory.id)
+
+        print("🧠 Extracting graph relationships...")
+
+        nodes, edges = await self._graph_extractor.extract(
+            content=memory.content,
+            entity=memory.entity,
+        )
+
+        for node in nodes:
+            self._graph_store.add_node(
+                node,
+                user_id=memory.user_id,
+            )
+
+        for edge in edges:
+            self._graph_store.add_edge(
+                edge,
+                user_id=memory.user_id,
+            )
+
+        print(
+            f"🧠 Graph extracted: "
+            f"{len(nodes)} nodes, {len(edges)} edges"
+        )
 
     def get(self, memory_id: str) -> Memory | None:
         """

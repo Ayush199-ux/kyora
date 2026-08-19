@@ -14,3 +14,5 @@ class AITask(str, Enum):
     PLANNER = "planner"
 
     INTENT = "intent"
+
+    GRAPH = "graph"

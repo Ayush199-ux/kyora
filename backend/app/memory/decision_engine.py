@@ -244,6 +244,10 @@ Never use code fences.
         if start != -1 and end != -1:
             response = response[start:end + 1]
 
+        print("\n========== MEMORY DECISION RAW RESPONSE ==========")
+        print(response)
+        print("===================================================\n")
+
         data = json.loads(response)
 
         print("\n===== MEMORY DECISION =====")

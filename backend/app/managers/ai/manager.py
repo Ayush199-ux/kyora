@@ -29,6 +29,9 @@ class AIManager:
         elif task == AITask.SUMMARY:
             model = GroqConfig.GROQ_MODELS["summary"]
 
+        elif task == AITask.GRAPH:
+            model = GroqConfig.GROQ_MODELS["graph"]
+
         else:
             model = GroqConfig.GROQ_MODELS["chat"]
 

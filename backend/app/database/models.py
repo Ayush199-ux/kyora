@@ -86,3 +86,87 @@ class MemoryModel(Base):
         DateTime,
         nullable=False,
     )
+
+
+class GraphNodeModel(Base):
+    """
+    Persistent knowledge graph node.
+    """
+
+    __tablename__ = "graph_nodes"
+
+    id: Mapped[str] = mapped_column(
+        String,
+        primary_key=True,
+    )
+
+    user_id: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+        default="default",
+    )
+
+    label: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+    )
+
+    graph_metadata: Mapped[dict] = mapped_column(
+        "metadata",
+        JSON,
+        nullable=False,
+        default=dict,
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+    )
+
+
+class GraphEdgeModel(Base):
+    """
+    Persistent relationship between two graph nodes.
+    """
+
+    __tablename__ = "graph_edges"
+
+    id: Mapped[str] = mapped_column(
+        String,
+        primary_key=True,
+    )
+
+    user_id: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+        default="default",
+    )
+
+    source: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+    )
+
+    relation: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+    )
+
+    target: Mapped[str] = mapped_column(
+        String,
+        nullable=False,
+    )
+
+    graph_metadata: Mapped[dict] = mapped_column(
+        "metadata",
+        JSON,
+        nullable=False,
+        default=dict,
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+    )

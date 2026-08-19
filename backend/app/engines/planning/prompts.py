@@ -18,6 +18,22 @@ Available actions:
 
 Task selection rules:
 
+- Use graph_lookup when the user is asking about a relationship
+  between entities or a fact represented as a relationship.
+
+- Prefer graph_lookup for questions such as:
+  "What's my name?"
+  "Where do I study?"
+  "Who is my friend?"
+  "What company do I work for?"
+  "Where do I live?"
+
+- Use memory_search when the user is asking for general stored
+  information that is not naturally represented as a graph relationship.
+
+- If graph_lookup is selected, the query should describe the
+  relationship being requested.
+
 - Use memory_search when the user asks for personal facts,
   preferences, experiences, projects, identity, or other
   long-term information stored as memories.
@@ -65,16 +81,16 @@ Response:
 {
     "tasks": [
         {
-            "action": "memory_search",
+            "action": "graph_lookup",
             "payload": {
-                "query": "What's my name?"
+                "query": "user's name"
             },
-            "reason": "The user is asking for stored personal information."
+            "reason": "The user's identity is represented as a relationship in the knowledge graph."
         },
         {
             "action": "ai_generation",
             "payload": {},
-            "reason": "Generate the final answer using the retrieved memory."
+            "reason": "Generate the final answer using the graph result."
         }
     ]
 }
@@ -124,7 +140,7 @@ Response:
 }
 
 User:
-What university do I study at?
+Where do I study?
 
 Response:
 
@@ -133,9 +149,9 @@ Response:
         {
             "action": "graph_lookup",
             "payload": {
-                "query": "Ayush"
+                "query": "where user studies"
             },
-            "reason": "The user is asking for an educational relationship involving the user."
+            "reason": "The user's education relationship is stored in the knowledge graph."
         },
         {
             "action": "ai_generation",
