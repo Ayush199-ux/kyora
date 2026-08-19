@@ -14,6 +14,7 @@ class PromptBuilder:
         memories=None,
         summary=None,
         graph_results=None,
+        web_results=None,
     ) -> ChatPrompt:
 
         system_prompt = []
@@ -139,6 +140,34 @@ Maintain a friendly, confident, and natural tone.
             system_prompt.append(
                 "===================================="
             )
+
+        # --------------------------------------------------
+        # Web Search Results
+        # --------------------------------------------------
+
+        if web_results:
+
+            system_prompt.append(
+                "\n===== VERIFIED WEB SEARCH RESULTS ====="
+            )
+
+            for result in web_results:
+
+                system_prompt.append(
+                    f"Title: {result.title}"
+                )
+
+                system_prompt.append(
+                    f"URL: {result.url}"
+                )
+
+                system_prompt.append(
+                    f"Content: {result.content}"
+                )
+
+                system_prompt.append(
+                    "----------------------------------------"
+                )
 
         # --------------------------------------------------
         # Recent Conversation

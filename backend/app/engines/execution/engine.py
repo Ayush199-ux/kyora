@@ -8,7 +8,7 @@ from app.models.execution_task_types import ExecutionTaskType
 from app.memory.manager import MemoryManager
 from app.conversation.summarizer import ConversationSummarizer
 from app.graph.manager import GraphManager
-from app.graph.models import GraphNode, GraphEdge
+from app.web.manager import WebSearchManager
 
 
 
@@ -24,6 +24,7 @@ class ExecutionEngine:
         self.graph_manager = GraphManager(
             self.ai_manager
         )
+        self.web_search_manager = WebSearchManager()
 
     async def process(
         self,
@@ -83,6 +84,7 @@ class ExecutionEngine:
             memories=context.memory_results,
             summary=context.summary,
             graph_results=context.graph_results,
+            web_results=context.web_results,
         )
 
         print("\n========== GENERATED PROMPT ==========\n")
@@ -175,8 +177,15 @@ class ExecutionEngine:
 
         print("Executing Web Search...")
 
-        # TODO:
-        # web_results = ...
+        query = task.payload["query"]
+
+        print(f"Web search query: {query}")
+
+        results = await self.web_search_manager.search(
+            query=query,
+        )
+
+        context.web_results = results
 
         task.status = "completed"
 
